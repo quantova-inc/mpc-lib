@@ -30,10 +30,13 @@ static elliptic_curve256_algebra_ctx_t* create_algebra(cosigner_sign_algorithm t
 {
     switch (type)
     {
-        case ECDSA_SECP256K1: return elliptic_curve256_new_secp256k1_algebra();
-        case ECDSA_SECP256R1: return elliptic_curve256_new_secp256r1_algebra();
-        case EDDSA_ED25519: return elliptic_curve256_new_ed25519_algebra();
-        case ECDSA_STARK: return elliptic_curve256_new_stark_algebra();
+        case ECDSA_SECP256K1:   // FALLTHROUGH
+        case SCHNORR_SECP256K1: return elliptic_curve256_new_secp256k1_algebra();
+        case ECDSA_SECP256R1:   // FALLTHROUGH
+        case SCHNORR_SECP256R1: return elliptic_curve256_new_secp256r1_algebra();
+        case EDDSA_ED25519:     return elliptic_curve256_new_ed25519_algebra();
+        case ECDSA_STARK:       // FALLTHROUGH
+        case SCHNORR_STARK:     return elliptic_curve256_new_stark_algebra();
     }
     return NULL;
 }
